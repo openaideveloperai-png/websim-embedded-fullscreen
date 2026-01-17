@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Embedded Fullscreen</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <iframe id="embedded" src="https://pollinate.endoxi.dev/" frameborder="0" allowfullscreen webkitallowfullscreen mozallowfullscreen></iframe>
+
+  <script>
+    // Ensure iframe fills the viewport on resize/rotation
+    const iframe = document.getElementById('embedded');
+    function fit() {
+      iframe.style.width = window.innerWidth + 'px';
+      iframe.style.height = window.innerHeight + 'px';
+    }
+    addEventListener('resize', fit, { passive: true });
+    fit();
+
+    // Attempt to enter browser fullscreen on user gesture (browsers block automatic fullscreen).
+    // If the hosting environment allows programmatic fullscreen (e.g., clicked by user), this helps.
+    document.addEventListener('pointerdown', async function once() {
+      document.removeEventListener('pointerdown', once);
+      try {
+        if (document.fullscreenElement === null && document.documentElement.requestFullscreen) {
+          await document.documentElement.requestFullscreen();
+        }
+      } catch (e) {
+        // ignore — many browsers block automatic fullscreen without explicit user gesture sequence
+      }
+    }, { once: true });
+  </script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
